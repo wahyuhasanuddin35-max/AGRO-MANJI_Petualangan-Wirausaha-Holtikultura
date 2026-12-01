@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGRO-MANJI: Petualangan Wirausaha Hortikultura</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#2a1809;--wood2:#4a2c14;--gold:#e3b64f;--leaf:#2f8a3e;--leaf2:#0f3d1c;--paper:#f3e3bd;--ink:#2b1a0b;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 20% 10%,#14502a 0,transparent 40%),radial-gradient(circle at 90% 90%,#0b3a1c 0,transparent 45%),var(--wood);color:var(--paper);font-family:Lora,Georgia,serif}
+h1,h2,h3,.dn{font-family:"Cinzel Decorative",Georgia,serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:3px solid var(--gold);background:linear-gradient(var(--wood2),var(--wood))}
+header h1{margin:0;font-size:clamp(1.2rem,3vw,2.1rem);color:var(--gold);letter-spacing:.04em}
+header small{display:block;font-size:.8rem;opacity:.85}
+header div:first-child{flex:1}
+button{font:inherit;cursor:pointer}
+.btn{background:linear-gradient(#f0cd6c,#b98a22);color:var(--ink);border:2px solid #6b4a10;border-radius:10px;padding:9px 16px;font-weight:600;transition:transform .15s,filter .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1500px;margin:auto;align-items:start}
+.board{position:relative;width:100%;max-width:min(100%,calc(100vh - 110px));aspect-ratio:1;margin:auto;container-type:inline-size;border-radius:24px;border:10px solid #6b3f1a;box-shadow:inset 0 0 40px #000a,0 10px 30px #000a;background:repeating-linear-gradient(95deg,#8a5a2b 0 14px,#7c4f25 14px 18px,#946130 18px 34px),#8a5a2b}
+.cell{position:absolute;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#3f9b4c,#14582a);border:.5cqw solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.1cqw;line-height:1;box-shadow:0 .5cqw 1cqw #0008;color:#fff}
+.cell b{font-family:"Cinzel Decorative",serif}
+.cell i{font-style:normal;font-size:3.1cqw;display:flex;flex-wrap:wrap;justify-content:center;min-height:3.2cqw}
+.cell.bonus{background:radial-gradient(#e7c75a,#9b7414);color:var(--ink)}
+.cell.fin{background:radial-gradient(#7dffa0,#0f8a3a);box-shadow:0 0 2cqw #7dffa0}
+.crystal{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8ffcb,#1fa14c 45%,#06381a);border:.8cqw solid var(--gold);box-shadow:0 0 5cqw #4dff88aa,inset 0 0 4cqw #000a;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.1cqw;padding:3cqw;color:#eaffee;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 8cqw #4dff88,inset 0 0 4cqw #000a}}
+.card{position:absolute;left:50%;top:50%;width:84%;max-height:88%;overflow:auto;transform:translate(-50%,-50%);z-index:5;background:linear-gradient(#0d4d24,#052a12);border:.8cqw solid var(--gold);border-radius:3cqw;padding:2.6cqw;box-shadow:0 0 6cqw #4dff88aa,0 2cqw 6cqw #000;animation:pop .35s ease-out;font-size:2.35cqw}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.9)}}
+.rim{font-style:italic;color:#bff5c9;margin-bottom:1.4cqw}
+.q{font-weight:600;margin-bottom:1.6cqw;color:#fff;font-size:2.6cqw}
+.opt{display:block;width:100%;text-align:left;margin:.8cqw 0;padding:1.2cqw 2cqw;background:var(--paper);color:var(--ink);border:.3cqw solid #8a6a2a;border-radius:2cqw;font-size:2.3cqw;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateX(.8cqw);background:#fff6d8}
+.opt.ok{background:#8be39b;border-color:#14702b}.opt.no{background:#f2a29d;border-color:var(--bad)}
+.fb{margin-top:1.4cqw;padding:1.4cqw;border-radius:2cqw;background:#0008}
+aside{display:flex;flex-direction:column;gap:12px}
+.panel{background:linear-gradient(var(--wood2),var(--wood));border:3px solid #6b4a10;border-radius:16px;padding:14px}
+.panel h3{margin:0 0 8px;color:var(--gold);font-size:1.05rem}
+#dice{font-size:4.5rem;line-height:1;text-align:center;color:var(--gold)}
+#dice.shake{animation:sh .18s infinite}
+@keyframes sh{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+#turn{text-align:center;margin:6px 0 10px;font-weight:600}
+#rollBtn{width:100%;font-size:1.1rem}
+ol{list-style:none;margin:0;padding:0}
+#lb li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:#0005;border:2px solid transparent;transition:all .3s}
+#lb li.on{border-color:var(--gold);background:#2f8a3e55}
+#lb .n{flex:1}#lb small{display:block;opacity:.75}
+#lb .p{font-weight:700;color:var(--gold)}
+#log{font-size:.9rem;max-height:150px;overflow:auto}
+#log p{margin:0 0 5px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.mbox{background:var(--paper);color:var(--ink);border:6px solid var(--gold);border-radius:20px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto;animation:pop2 .3s}
+@keyframes pop2{from{opacity:0;transform:scale(.92)}}
+.mbox h2{margin-top:0;color:var(--leaf2)}
+.mbox input,.mbox select{font:inherit;padding:7px;border-radius:8px;border:2px solid #8a6a2a;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;margin:8px 0}.row input{flex:1;min-width:0}
+@media (max-width:960px){main{grid-template-columns:1fr}.board{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>AGRO-MANJI</h1><small>Petualangan Wirausaha Hortikultura · PKK Kelas XI</small></div>
+<button class="btn" id="guideBtn">📜 Panduan Guru/Siswa</button>
+<button class="btn" id="muteBtn" aria-label="Suara">🔊</button>
+</header>
+<main>
+<section>
+<div class="board" id="board">
+<div class="crystal" id="crystal">Lensa Kristal Hijau menunggu pemain pertama…</div>
+<div class="card" id="card" hidden></div>
+</div>
+</section>
+<aside>
+<div class="panel"><div id="dice">⚀</div><div id="turn"></div><button class="btn" id="rollBtn">🥁 Kocok Dadu</button></div>
+<div class="panel"><h3>Papan Skor Modal Usaha</h3><ol id="lb"></ol></div>
+<div class="panel"><h3>Catatan Perjalanan</h3><div id="log"></div></div>
+</aside>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+const Q=[
+["Panen raya tiba, mangga menumpuk tinggi; bila dibiarkan, busuk dan rugi menanti.","Mangga melimpah saat panen raya dan harganya jatuh. Peluang usaha terbaik?",["Menjual murah semua sebelum busuk","Mengolah menjadi dodol, manisan, atau jus kemasan","Menyimpan di gudang sampai harga naik","Hanya menjual buah yang berukuran besar"],1,"Pengolahan memberi nilai tambah dan memperpanjang umur simpan."],
+["Renyah dan hijau menggoda selera, tapi bahaya mengintai dari luar sana.","Dalam SWOT usaha keripik sayuran organik, manakah yang termasuk Threat (ancaman)?",["Bahan baku organik dari kebun sendiri","Banyaknya pesaing keripik berharga lebih murah","Rasa produk yang unik","Tim produksi yang terampil"],1,"Threat adalah faktor eksternal yang merugikan, misalnya pesaing."],
+["Segar di pagi, layu di petang; siapa lengah, untung pun hilang.","Hortikultura disebut perishable karena...",["Kadar airnya tinggi sehingga cepat rusak; solusinya diolah atau disimpan dingin","Harganya murah; solusinya dijual cepat","Batangnya keras; solusinya ditanam banyak","Bobotnya berat; solusinya memakai truk"],0,"Kadar air tinggi dan aktivitas enzim membuat produk cepat rusak, sehingga perlu pengolahan atau rantai dingin."],
+["Sebelum dingin membekukan, air panas sejenak menyapa sayuran.","Tujuan blanching sebelum membekukan sayuran adalah...",["Membuat sayuran matang sempurna","Menambah rasa manis","Menonaktifkan enzim dan menjaga warna serta mutu","Menambah kadar air"],2,"Blanching menghentikan enzim penyebab perubahan warna, rasa, dan tekstur selama penyimpanan beku."],
+["Manis pekat menjaga selai, mikroba pun layu tak berdaya.","Mengapa gula konsentrasi tinggi mengawetkan selai nanas dan manisan?",["Gula membunuh semua enzim","Gula membuat buah menjadi asam","Gula menambah kadar air","Gula menurunkan aktivitas air sehingga mikroba sulit tumbuh"],3,"Gula pekat mengikat air (tekanan osmosis tinggi) sehingga air tidak tersedia bagi mikroba."],
+["Dalam ruang hampa minyak mendidih lembut, buah renyah tanpa gosong.","Prinsip vacuum frying pada keripik buah adalah...",["Menggoreng pada tekanan normal","Menggoreng pada tekanan rendah sehingga air menguap di suhu rendah","Menjemur di bawah sinar matahari","Merebus buah sampai lunak"],1,"Tekanan rendah menurunkan titik didih air, sehingga keripik kering di suhu rendah dan warna serta gizi lebih terjaga."],
+["Bukan sihir hutan, tapi makhluk kecil bekerja diam-diam di dalam air kelapa.","Mikroorganisme pembuat nata de coco adalah...",["Saccharomyces cerevisiae","Lactobacillus bulgaricus","Acetobacter xylinum","Rhizopus oligosporus"],2,"Acetobacter xylinum membentuk selulosa (lapisan nata) pada medium bergula."],
+["Dapur bersih, hati tenang; bakteri jahat pun enggan datang.","Penerapan GMP pada dapur produksi siswa yang benar adalah...",["Mencuci tangan, memakai penutup kepala dan celemek, serta membersihkan peralatan","Memakai perhiasan saat bekerja","Menyimpan bahan mentah dan matang bersama","Membiarkan hewan peliharaan masuk dapur"],0,"GMP menekankan higiene pekerja, sanitasi peralatan, dan tata letak yang mencegah kontaminasi."],
+["Penjaga rasa ada yang alami, ada pula buatan, tapi hanya yang berizin boleh dipakai.","Tentang pengawet sari buah, pernyataan yang benar adalah...",["Semua pengawet sintetis dilarang","Pengawet alami selalu tanpa batas pemakaian","Pengawet tidak perlu dicantumkan","Pengawet sintetis seperti natrium benzoat boleh sesuai batas maksimum BPOM"],3,"Pengawet alami contohnya gula, garam, asam sitrat; yang sintetis harus terdaftar dan sesuai batas maksimum BPOM."],
+["Renyah bayam jangan sampai melempem, lindungi dari udara dan lembab yang kejam.","Kemasan terbaik untuk keripik bayam agar renyah dan tidak hancur adalah...",["Kertas koran","Plastik tipis biasa tanpa segel","Kemasan metalized atau aluminium foil berbarrier, diisi udara atau nitrogen","Wadah terbuka"],2,"Kemasan barrier mencegah uap air dan oksigen, dan bantalan udara melindungi dari benturan."],
+["Cerita di balik bungkus harus jujur dan lengkap.","Informasi yang TIDAK wajib pada label pangan olahan adalah...",["Komposisi","Berat bersih","Tanggal kedaluwarsa","Daftar nama pesaing"],3,"Label wajib memuat nama produk, komposisi, berat bersih, produsen, izin P-IRT/BPOM, dan kedaluwarsa."],
+["Nama yang gaung, tagline yang menggoda, membuat anak muda ingin mencoba.","Strategi merek jus sayur yang menarik minat milenial adalah...",["Nama panjang dan rumit","Nama singkat, mudah diingat, dengan tagline gaya hidup sehat","Tanpa nama agar misterius","Meniru persis merek terkenal"],1,"Merek efektif itu singkat, unik, mudah diingat, dan sesuai nilai target pasar."],
+["Hitung dahulu semua ongkos, agar untung tak menghilang di jalan.","Biaya 50 bungkus saus tomat: bahan Rp300.000, tenaga kerja Rp100.000, overhead Rp50.000. HPP per bungkus?",["Rp9.000","Rp8.000","Rp10.000","Rp6.000"],0,"Total Rp450.000 : 50 = Rp9.000 per bungkus."],
+["Modal sudah dihitung, kini tentukan harga yang menguntungkan.","HPP Rp8.000 dan target untung 25%. Harga jual per kemasan?",["Rp8.250","Rp9.000","Rp10.000","Rp12.000"],2,"Harga jual = 8.000 + (25% x 8.000) = Rp10.000."],
+["Di titik impas, rugi dan untung bertemu dalam damai.","Biaya tetap Rp500.000, harga jual Rp15.000, biaya variabel Rp10.000/unit. BEP (unit)?",["50 unit","100 unit","200 unit","500 unit"],1,"BEP = 500.000 : (15.000 - 10.000) = 100 unit."],
+["Pedas membara, layar pun menyala; jadikan sambalmu bintang di dunia maya.","Strategi memasarkan sambal kemasan lewat TikTok atau Reels yang tepat adalah...",["Posting sekali lalu berhenti","Menyalin video orang lain","Menulis tanpa gambar","Konten video pendek kreatif yang konsisten, testimoni, dan ajakan membeli"],3,"Konten menarik, rutin, dan ada call to action meningkatkan jangkauan dan penjualan."],
+["Tak semua orang mencari rasa yang sama; temukan penggemar sejatimu.","Target pasar paling tepat untuk salad buah sehat rendah kalori adalah...",["Orang yang peduli kesehatan, diet, dan pekerja kantoran","Penggemar makanan sangat manis","Semua orang tanpa terkecuali","Hanya balita"],0,"Segmentasi memilih kelompok yang kebutuhannya sesuai dengan keunggulan produk."],
+["Titip di rak, bayar saat laku; atau jual sendiri langsung ke pembeli?","Perbedaan direct selling dan konsinyasi adalah...",["Konsinyasi dibayar di muka seluruhnya","Direct selling selalu lewat toko","Konsinyasi: barang dititipkan, dibayar setelah laku; direct selling: dijual langsung ke konsumen","Keduanya sama persis"],2,"Pada konsinyasi risiko barang tidak laku ada pada pemilik produk karena pembayaran menunggu terjual."],
+["Tanpa izin, usaha berjalan dengan bayang-bayang.","Izin P-IRT dan sertifikasi halal untuk pangan olahan skala kecil diurus melalui...",["Dinas pertanian dan kantor pos","Dinas Kesehatan kabupaten/kota untuk P-IRT, BPJPH untuk halal","Pasar tradisional","Cukup dengan izin lisan RT"],1,"P-IRT diterbitkan Dinkes kabupaten/kota; sertifikat halal melalui BPJPH."],
+["Kulit yang dibuang jangan jadi sampah, ia bisa menjadi emas cair.","Limbah kulit jeruk atau nanas dapat diolah menjadi eco-enzyme dengan fermentasi bersama...",["Garam dan minyak","Cuka dan tepung","Soda kue dan susu","Gula dan air"],3,"Eco-enzyme dibuat dari gula, limbah buah, dan air (1:3:10) lalu difermentasi sekitar 3 bulan."],
+["Yang tiba lebih dulu harus pergi lebih dulu.","Sistem FIFO pada gudang bahan baku berarti...",["Bahan yang masuk lebih dulu dipakai lebih dulu","Bahan yang masuk terakhir dipakai dulu","Bahan dipakai sesuka hati","Bahan termahal dipakai dulu"],0,"FIFO mencegah bahan kedaluwarsa karena terlalu lama tersimpan."],
+["Lidah dan mata jadi hakim, panelis menilai dengan jujur.","Parameter uji organoleptik (kesukaan) adalah...",["HPP, BEP, dan laba","Kadar vitamin hasil laboratorium","Warna, aroma, rasa, dan tekstur","Jumlah karyawan"],2,"Uji organoleptik memakai indera panelis untuk menilai mutu sensoris."],
+["Penjualan merosot, kemasan tak lagi memikat; jangan menyerah, benahi dengan cermat.","Penjualan turun karena kemasan kurang menarik. Langkah wirausahawan?",["Menutup usaha","Mendesain ulang kemasan berdasarkan survei konsumen lalu uji pasar","Menurunkan mutu produk","Menaikkan harga tanpa perubahan"],1,"Evaluasi harus ditindaklanjuti dengan perbaikan berbasis data dan diuji ulang."],
+["Naga cabai mengamuk, harga melambung ke langit; hanya wirausahawan cerdik yang bertahan.","BOSS LEVEL: Harga cabai segar melonjak tajam. Strategi penyelamatan usaha saus cabai terbaik?",["Menaikkan harga berkali lipat tanpa pemberitahuan","Berhenti produksi sampai harga turun","Mengganti cabai dengan bahan palsu berbahaya","Diversifikasi bahan (campur tomat/wortel/pepaya), kontrak dengan petani, efisiensi, dan komunikasi ke pelanggan"],3,"Strategi komprehensif menjaga mutu, menekan biaya, dan mempertahankan kepercayaan pelanggan."]];
+const CUR=["Hama wereng menyerang ladangmu","Banjir bandang merendam bedenganmu","Tikus hutan menggerogoti lumbungmu","Kemarau panjang mengeringkan kebunmu","Jamur akar membusukkan bibitmu","Monyet Jumanji merampas keranjang panenmu"];
+const OKS=["Panenmu melimpah, modal usaha bertambah!","Genderang bersorak, pasar menyambut produkmu!","Rimba merestui langkah wirausahamu!"];
+const ICONS={"🚜":"Traktor Mini","🧺":"Keranjang Panen","🌱":"Bibit Emas","👨‍🌾":"Topi Petani"};
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let P=[],cur=0,busy=false,deck=[],mute=false,seq=false,ac;
+function drum(f=150,d=.25){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.4,t+d);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+async function beat(n){for(let i=0;i<n;i++){drum(i%2?130:175);await sleep(130)}}
+const board=$("board");
+for(let i=0;i<24;i++){const th=Math.PI/2+i/23*1.35*2*Math.PI,r=42-i*.75,c=document.createElement("div"),n=i+1;
+c.className="cell"+(n%5==0&&n<24?" bonus":"")+(n==24?" fin":"");c.id="c"+n;
+c.style.left=(50+r*Math.cos(th))+"%";c.style.top=(50+r*Math.sin(th))+"%";
+c.innerHTML="<b>"+(n==1?"🏁":n==24?"🔮":n)+"</b><i></i>";board.appendChild(c)}
+function show(h){$("mbox").innerHTML=h;$("modal").style.display="flex"}
+function hide(){$("modal").style.display="none"}
+function log(t){const p=document.createElement("p");p.textContent=t;$("log").prepend(p)}
+function draw(){for(let n=1;n<=24;n++)$("c"+n).lastChild.textContent="";P.forEach(p=>{$("c"+p.pos).lastChild.textContent+=p.ic});
+const s=[...P].sort((a,b)=>b.pts-a.pts);
+$("lb").innerHTML=s.map(p=>`<li class="${p===P[cur]?"on":""}"><span style="font-size:1.8rem">${p.ic}</span><span class="n">${p.name}<small>Petak ${p.pos}</small></span><span class="p">${p.pts}</span></li>`).join("");
+$("turn").textContent=P.length?"Giliran: "+P[cur].ic+" "+P[cur].name:""}
+async function step(p,d){p.pos=Math.min(24,Math.max(1,p.pos+d));draw();drum(d>0?220:120,.12);await sleep(260)}
+async function roll(){if(busy||!P.length)return;busy=true;$("rollBtn").disabled=true;beat(4);const d=$("dice");d.classList.add("shake");
+for(let i=0;i<9;i++){d.textContent=String.fromCharCode(0x2680+Math.floor(Math.random()*6));await sleep(80)}
+const n=1+Math.floor(Math.random()*6);d.textContent=String.fromCharCode(0x2680+n-1);d.classList.remove("shake");
+const p=P[cur];log(p.name+" melempar dadu: "+n);let dir=1;
+for(let k=0;k<n;k++){if(dir==1&&p.pos==24)dir=-1;await step(p,dir)}
+$("crystal").textContent="";
+if(p.pos>1){const w=await ask(p);if(w)return}
+cur=(cur+1)%P.length;draw();busy=false;$("rollBtn").disabled=false;beat(2)}
+function ask(p){return new Promise(res=>{let qi;if(p.pos==24)qi=23;else{if(!deck.length){deck=[...Array(23).keys()];seq?deck.reverse():deck.sort(()=>Math.random()-.5)}qi=deck.pop()}
+const [r,q,o0,a0,e]=Q[qi],card=$("card");const ord=o0.map((_,i)=>i).sort(()=>Math.random()-.5),o=ord.map(i=>o0[i]),a=ord.indexOf(a0);$("crystal").style.visibility="hidden";
+card.hidden=false;card.innerHTML=`<div id="tm" class="rim">⏳ 30 detik</div><div class="rim">🔮 ${r}</div><div class="q">Petak ${p.pos} untuk ${p.ic} ${p.name}: ${q}</div>`+o.map((t,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${t}</button>`).join("")+`<div id="fb"></div>`;
+let done=false,t=30;const pick=async(i,b)=>{if(done)return;done=true;clearInterval(iv);const ok=i==a;
+card.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i==a)x.classList.add("ok")});if(!ok&&b)b.classList.add("no");
+const narr=ok?OKS[Math.floor(Math.random()*3)]:"Kutukan Hutan Jumanji! "+CUR[Math.floor(Math.random()*CUR.length)]+", mundur 2 langkah!";
+p.pts+=ok?100:-50;drum(ok?260:90,.4);draw();
+$("fb").innerHTML=`<div class="fb"><b>${ok?"Benar! +100 poin. ":(i<0?"Waktu habis! ":"Salah! ")+"-50 poin. "}</b>${narr}<br><br>Pembahasan: ${e}<br><br><button class="btn" id="nx">Lanjutkan</button></div>`;
+$("nx").focus();
+$("nx").onclick=async()=>{card.hidden=true;$("crystal").style.visibility="";log(p.name+(ok?" menjawab benar (+100)":" menjawab salah (-50)"));
+if(ok&&p.pos==24){win(p);res(true);return}
+if(ok&&p.pos%5==0){log("Petak bonus! Maju 1 langkah.");await step(p,1)}
+if(!ok){await beat(3);await step(p,-1);await step(p,-1)}
+res(false)}};card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));const iv=setInterval(()=>{t--;$("tm").textContent="⏳ "+t+" detik";if(t<=0)pick(-1)},1000)})}
+function win(p){beat(8);const s=[...P].sort((a,b)=>b.pts-a.pts);
+show(`<h2>🏆 Master Agropreneur!</h2><p style="font-size:1.3rem"><b>${p.ic} ${p.name}</b> menaklukkan Boss Level dan mencapai Pusat Hutan!</p><ol>${s.map((x,i)=>`<li>${i+1}. ${x.ic} ${x.name}: ${x.pts} poin</li>`).join("")}</ol><br><button class="btn" onclick="setup()">Main Lagi</button>`)}
+function guide(){show(`<h2>📜 Panduan Guru/Siswa</h2><p><b>Tujuan:</b> sampai ke Petak 24 (Pusat Hutan) dan menjawab Tantangan Akhir dengan benar.</p><ol style="list-style:decimal;padding-left:20px"><li>Pemain bergiliran mengocok dadu, bidak maju sesuai angka dadu.</li><li>Setiap mendarat di petak (selain Start), Kartu Teka-Teki muncul di tengah papan.</li><li><b>Benar:</b> +100 poin dan bertahan. Pada petak emas (5, 10, 15, 20) bonus maju 1 langkah.</li><li><b>Salah:</b> Kutukan Hutan, -50 poin dan mundur 2 langkah.</li><li>Dadu melebihi Petak 24 akan memantul mundur.</li><li>Menjawab benar di Petak 24 membuat pemain menjadi Master Agropreneur.</li></ol><p><b>Untuk guru:</b> mainkan per tim di proyektor, jadikan pembahasan tiap kartu sebagai diskusi kelas. Soal mencakup peluang usaha, pengolahan, kemasan, HPP/BEP, pemasaran, dan legalitas.</p><button class="btn" onclick="hide()">Tutup</button>`)}
+function setup(){const ics=Object.keys(ICONS);
+const rows=n=>Array.from({length:n},(_,i)=>`<div class="row"><input id="pn${i}" value="Tim ${i+1}" maxlength="14" aria-label="Nama pemain ${i+1}"><select id="pi${i}">${ics.map((k,j)=>`<option value="${k}" ${j==i?"selected":""}>${k} ${ICONS[k]}</option>`).join("")}</select></div>`).join("");
+show(`<h2>Pilih Pemain</h2><label>Jumlah pemain/tim: <select id="np"><option>2</option><option>3</option><option>4</option></select></label><br><br><label>Urutan soal: <select id="qm"><option value="0">Acak</option><option value="1">Sesuai urutan materi</option></select></label><div id="rows">${rows(2)}</div><br><button class="btn" id="go">Mulai Petualangan</button>`);
+$("np").onchange=()=>{$("rows").innerHTML=rows(+$("np").value)};
+$("go").onclick=()=>{const n=+$("np").value,used=[];P=[];
+for(let i=0;i<n;i++){let ic=$("pi"+i).value;if(used.includes(ic))ic=ics.find(k=>!used.includes(k));used.push(ic);P.push({name:$("pn"+i).value.trim()||"Tim "+(i+1),ic,pts:0,pos:1})}
+seq=$("qm").value=="1";cur=0;busy=false;deck=[];$("log").innerHTML="";$("dice").textContent="⚀";$("rollBtn").disabled=false;$("crystal").textContent="Lemparlah dadu, petualang! Hutan Jumanji menanti.";hide();draw();beat(5);log("Permainan dimulai!")}}
+$("rollBtn").onclick=roll;$("guideBtn").onclick=guide;
+$("muteBtn").onclick=()=>{mute=!mute;$("muteBtn").textContent=mute?"🔇":"🔊"};
+draw();setup();
+</script>
+</body>
+</html>
+```[cite: 1]
